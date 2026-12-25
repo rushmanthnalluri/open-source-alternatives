@@ -14,3 +14,17 @@ Help users replace paid workflows with genuinely open-source software. Quality i
 Review links that move, license changes, archived upstream projects, and launch/installation claims. Remove entries when their open edition disappears or their license becomes incompatible; do not substitute an old vulnerable version simply because it used an open license. Report cost or feature claims that have changed.
 
 By submitting original catalog text and helper code, you agree to the repository's MIT license. Upstream software, names, and marks keep their own terms.
+
+## Developer resource hub
+
+The application catalog remains distinct from hosted services and APIs. For the
+resource hub, edit the appropriate CSV under `resources/` and regenerate
+`resources/README.md` using `python scripts/resources.py build`. Run both
+`python scripts/catalog.py check` and `python scripts/resources.py check`.
+For provider-confirmed free plans link the provider's own current pricing page;
+otherwise mark the resource upstream-listed. Do not claim an API is free,
+working, or keyless based solely on the snapshot. Respect upstream licenses and
+keep the attribution and pinned commit in `resources/THIRD_PARTY_NOTICES.md`.
+Do not automatically probe all APIs, submit sensitive data, or run any tools
+linked in the directory. A working API response is not a license or permission
+to use its data.

@@ -6,7 +6,16 @@
 
 A community-maintained starting point for replacing expensive software and subscriptions with open-source tools. This directory maps **jobs you need to do**, not promises of identical features. It does not contain cracked apps, license keys, pirated content, or subscription bypasses.
 
-[Browse the catalog](#browse-by-domain) · [JSON](catalog.json) · [CSV](catalog.csv) · [Contribute](CONTRIBUTING.md)
+[Browse apps](#browse-by-domain) · [Developer resource hub](resources/README.md) · [JSON](catalog.json) · [CSV](catalog.csv) · [Contribute](CONTRIBUTING.md)
+
+## Developer resource hub
+
+The application catalog is only one part of this project. Browse the [expanded resource hub](resources/README.md) for free-tier developer services, an attributed public API snapshot with authentication/HTTPS/CORS metadata, and curated references for open datasets, learning, self-hosting and agent integrations.
+
+- [Free services](resources/free-services.csv): hosted developer plans may be proprietary; check current terms and costs.
+- [Public APIs](resources/public-apis.csv): source-reported metadata, not verified live or guaranteed free.
+- [Other directories](resources/directories.csv) and [upstream license notes](resources/THIRD_PARTY_NOTICES.md).
+- Unified offline search: `python scripts/resources.py search weather --kind api --no-auth --https --cors`.
 
 ## Start here: five practical switches
 

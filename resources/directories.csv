@@ -1,0 +1,12 @@
+category,name,url,note
+Developer services,free-for.dev,https://github.com/ripienaar/free-for-dev,Free-tier cloud and infrastructure service discovery; verify provider pricing.
+APIs,Public APIs,https://github.com/public-apis/public-apis,Community directory of API links and metadata; not a live uptime or pricing guarantee.
+Self-hosting,Awesome Selfhosted,https://github.com/awesome-selfhosted/awesome-selfhosted,Self-hostable software; check each project license and infrastructure needs.
+Learning,Free Programming Books,https://github.com/EbookFoundation/free-programming-books,Books and learning resources; individual content licenses and costs vary.
+Datasets,Awesome Public Datasets,https://github.com/awesomedata/awesome-public-datasets,"Dataset discovery; inspect data terms, privacy and redistribution restrictions."
+Discovery,Awesome,https://github.com/sindresorhus/awesome,Curated topical resource directories; check each linked resource independently.
+Learning,Coding Interview University,https://github.com/jwasham/coding-interview-university,Computer science interview study guide; linked external materials have separate terms.
+Learning,OSSU Computer Science,https://github.com/ossu/computer-science,Self-study computer science curriculum; optional certificates may cost.
+Learning,Developer Roadmap,https://github.com/nilbuild/developer-roadmap,Role-based learning paths; hosted features and linked courses may have separate terms.
+Learning,Awesome Courses,https://github.com/prakhar1989/awesome-courses,University course discovery; course access and course material licenses differ.
+Agent integrations,MCP Reference Servers,https://github.com/modelcontextprotocol/servers,"Reference MCP implementations; review scope, permissions, dependencies and trust before connecting."
