@@ -1,0 +1,29 @@
+name: Suggest an alternative
+description: Suggest an open-source project or report a stale listing
+title: "[Catalog]: "
+body:
+  - type: input
+    id: app
+    attributes:
+      label: Project name and official source URL
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Software license and upstream evidence URL
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Paid workflow, supported platforms, limitations and costs
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I checked current upstream software licensing and searched for duplicates.
+          required: true
