@@ -58,16 +58,32 @@ def load_all():
              'description':r['paid_alternative_to'], 'license':r['license'],
              'evidence':r['license_evidence_url'], 'caution':r['tradeoff'], 'platform':r['platform'],
              'status':r['scope']} for r in apps]
+    auth_checks = json.loads((RESOURCE/'api-auth-checks.json').read_text(encoding='utf-8'))
+    checks = {}
+    for check in auth_checks:
+        key = (check['category'], check['name'], check['url'])
+        if key in checks or check['auth'] not in ENUM['auth'] or not valid_url(check['evidence']):
+            raise ValueError('Invalid or duplicate provider auth check')
+        checks[key] = check
     for kind in ('service','api','directory'):
         for r in read_kind(kind):
             data = {'kind':kind, **r}
             if kind == 'api':
                 data.update(status='upstream snapshot', evidence=API_SOURCE, caution='Provider availability, pricing, data terms and auth need rechecking.')
+                check = checks.pop((r['category'], r['name'], r['url']), None)
+                if check:
+                    if check['auth'] != r['auth']:
+                        raise ValueError('Provider auth check disagrees with CSV')
+                    data.update(status='provider auth docs checked', evidence=check['evidence'],
+                                caution=check['caution'], auth_checked=check['checked'],
+                                upstream_auth=check['upstream_auth'], upstream_source=API_SOURCE)
             elif kind == 'service':
                 data['description'] = r['use_case']
             else:
                 data.update(description=r['note'],status='linked directory')
             rows.append(data)
+    if checks:
+        raise ValueError('Provider auth check does not match a CSV entry')
     return rows
 
 def select(rows, query='', kind=None, category=None, no_auth=False, https=False, cors=False):
@@ -98,12 +114,12 @@ def render(rows):
            '## Browse','','- [Open-source applications](../README.md#browse-by-domain) · [JSON](../catalog.json) · [CSV](../catalog.csv)',
            '- [Developer services](free-services.csv) · [Public APIs](public-apis.csv) · [Reference directories](directories.csv) · [License notices and provenance](THIRD_PARTY_NOTICES.md)','',
            '## Search all resources locally','','```sh','python scripts/resources.py search postgres',
-           'python scripts/resources.py search weather --kind api --no-auth --https --cors --limit 10',
+           'python scripts/resources.py search open-meteo --kind api --category weather --no-auth --limit 5',
            'python scripts/resources.py search --kind service --category databases',
            'python scripts/resources.py search "learning" --kind directory --json',
            'python scripts/resources.py stats','python scripts/resources.py check','```','',
-           'Python 3.10+. No packages or API keys. Search matches all words; API filters use upstream-reported values only. Download CSV to use spreadsheet filters. Do not automatically execute listed endpoints, connect MCP servers, or send private data to them.','',
-           '## Start without a subscription','','- **Static personal portfolio or docs:** [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages). Read its commercial-use restrictions before deploying.','- **Prototype with a database:** [Supabase free plan](https://supabase.com/pricing); check project limits, idle behavior and backups. A local SQLite file is another option.','- **Learn and prototype AI:** search the model and notebook resources. Local inference avoids API bills but needs compatible hardware and separately licensed weights.','- **Build an API demo:** look up weather, books, geography or open data with the no-auth/HTTPS/CORS filters. Test a harmless request only after reviewing the provider terms.','','## Service leads','','A free option is upstream-listed unless marked provider-confirmed. Check pricing and overage before signing up; do not add billing details just to experiment.','']
+           'Python 3.10+. No packages or API keys. Search matches all words; API filters use source-reported values with documented auth corrections where available. Download CSV to use spreadsheet filters. Do not automatically execute listed endpoints, connect MCP servers, or send private data to them.','',
+           '## Start without a subscription','','- **Static personal portfolio or docs:** [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages). Read its commercial-use restrictions before deploying.','- **Prototype with a database:** [Supabase free plan](https://supabase.com/pricing); check project limits, idle behavior and backups. A local SQLite file is another option.','- **Learn and prototype AI:** search the model and notebook resources. Local inference avoids API bills but needs compatible hardware and separately licensed weights.','- **Build an API demo:** [Open-Meteo](https://open-meteo.com/en/pricing) documents a keyless noncommercial hosted forecast option with usage limits. Commercial hosted use requires a subscription. See the provider terms and attribution requirements before using it; other API metadata is source-reported unless individually documented.','','## Service leads','','A free option is upstream-listed unless marked provider-confirmed. Check pricing and overage before signing up; do not add billing details just to experiment.','']
     for cat,n in sorted(Counter(r['category'] for r in rows if r['kind']=='service').items()):
         lines += [f'### {cat} ({n})','','| Service | Use | Evidence status | Cost / usage caution |','| --- | --- | --- | --- |']
         for r in rows:
@@ -111,7 +127,7 @@ def render(rows):
                 lines.append(f"| [{md(r['name'])}]({r['url']}) | {md(r['description'])} | [{r['status']}]({r['evidence']}) | {md(r['caution'])} |")
         lines.append('')
     apis=[r for r in rows if r['kind']=='api']
-    lines+=['## Public API snapshot','','[Download / browse all records](public-apis.csv). The upstream-listed descriptions, auth, HTTPS, and CORS values are copied or normalized under MIT; see [notices](THIRD_PARTY_NOTICES.md). Auth=No does not guarantee keyless access today, and HTTPS/CORS fields do not prove endpoint quality, security or pricing. Verify independently before calling.','',
+    lines+=['## Public API snapshot','','[Download / browse all records](public-apis.csv). The upstream-listed descriptions, auth, HTTPS, and CORS values are copied or normalized under MIT; individually checked auth entries have [provider documentation and dates](api-auth-checks.json). See [notices](THIRD_PARTY_NOTICES.md). Auth=No does not guarantee keyless access today, and HTTPS/CORS fields do not prove endpoint quality, security or pricing. Verify independently before calling.','',
             '| Domain | Listings | Reported no auth | Reported HTTPS | Reported CORS |','| --- | ---: | ---: | ---: | ---: |']
     for cat,n in sorted(Counter(r['category'] for r in apis).items()):
         items=[r for r in apis if r['category']==cat]
@@ -145,7 +161,8 @@ def main():
         else:
             for r in shown:
                 print(f"{r['name']} | {r['kind']} | {r['category']} | {r.get('status','')}\n  {r['url']}\n  {r.get('description','')}")
-                if r['kind']=='api': print(f"  Upstream reports: auth={r['auth']}, HTTPS={r['https']}, CORS={r['cors']}")
+                if r['kind']=='api': print(f"  Catalog reports: auth={r['auth']}, HTTPS={r['https']}, CORS={r['cors']}")
+                if r.get('auth_checked'): print(f"  Auth documentation checked {r['auth_checked']}: {r['evidence']}")
                 if r.get('caution'): print('  '+r['caution'])
             print(f'Showing {len(shown)} of {len(matches)} matching listings.')
 if __name__=='__main__': main()

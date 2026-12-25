@@ -8,6 +8,8 @@ Source: [public-apis/public-apis at commit 48c3fcfb](https://github.com/public-a
 
 `public-apis.csv` is an attributed, transformed snapshot of the conventional API tables, including upstream descriptions, authentication, HTTPS and CORS metadata. It omits the sponsored and MCP-specific tables, rejects non-HTTPS documentation links, suspicious credential-like query parameters, malformed rows and exact duplicates, normalizes unusual HTTPS/CORS values to Unknown, and strips common tracking parameters. The upstream list's license applies to the imported catalog material, **not** to the APIs, their data, trademarks or services. Read every provider's own terms. Availability, authentication and pricing were **not independently tested**. This does not authorize any automated call to arbitrary endpoints.
 
+Documented provider auth checks are tracked in [api-auth-checks.json](api-auth-checks.json), with original upstream auth values and check dates. Pirate Weather was changed from No to apiKey based on its request documentation; Open-Meteo hosted noncommercial access was checked against its pricing page. No live endpoint requests were made.
+
 License: [MIT](https://github.com/public-apis/public-apis/blob/48c3fcfbfcac7558b000a2aa9588c491b510220d/LICENSE).
 
 MIT License

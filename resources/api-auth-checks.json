@@ -1,0 +1,32 @@
+[
+  {
+    "category": "Weather",
+    "name": "Pirate Weather",
+    "url": "https://pirateweather.readthedocs.io/en/latest/",
+    "upstream_auth": "No",
+    "auth": "apiKey",
+    "checked": "2026-12-25",
+    "evidence": "https://docs.pirateweather.net/en/latest/API/#api-key",
+    "caution": "Hosted forecast API requires signup and an API key. Pricing, HTTPS/CORS and availability not independently tested."
+  },
+  {
+    "category": "Environment",
+    "name": "Open-Meteo",
+    "url": "https://open-meteo.com/",
+    "upstream_auth": "No",
+    "auth": "No",
+    "checked": "2026-12-25",
+    "evidence": "https://open-meteo.com/en/pricing",
+    "caution": "Open-access hosted API is noncommercial and rate-limited; commercial hosted use requires a subscription and key. Check limits and attribution; endpoint not tested."
+  },
+  {
+    "category": "Weather",
+    "name": "Open-Meteo",
+    "url": "https://open-meteo.com/",
+    "upstream_auth": "No",
+    "auth": "No",
+    "checked": "2026-12-25",
+    "evidence": "https://open-meteo.com/en/pricing",
+    "caution": "Open-access hosted API is noncommercial and rate-limited; commercial hosted use requires a subscription and key. Check limits and attribution; endpoint not tested."
+  }
+]

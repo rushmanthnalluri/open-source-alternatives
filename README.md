@@ -13,9 +13,10 @@ A community-maintained starting point for replacing expensive software and subsc
 The application catalog is only one part of this project. Browse the [expanded resource hub](resources/README.md) for free-tier developer services, an attributed public API snapshot with authentication/HTTPS/CORS metadata, and curated references for open datasets, learning, self-hosting and agent integrations.
 
 - [Free services](resources/free-services.csv): hosted developer plans may be proprietary; check current terms and costs.
-- [Public APIs](resources/public-apis.csv): source-reported metadata, not verified live or guaranteed free.
+- [Public APIs](resources/public-apis.csv): source-reported metadata with [selected provider auth checks](resources/api-auth-checks.json); not verified live or guaranteed free.
 - [Other directories](resources/directories.csv) and [upstream license notes](resources/THIRD_PARTY_NOTICES.md).
-- Unified offline search: `python scripts/resources.py search weather --kind api --no-auth --https --cors`.
+- [Search the catalog in your browser](https://rushmanthnalluri.github.io/open-source-alternatives/) (no sign-in).
+- Unified offline search: `python scripts/resources.py search open-meteo --kind api --category weather --no-auth`.
 
 ## Start here: five practical switches
 

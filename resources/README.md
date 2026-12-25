@@ -13,21 +13,21 @@ This is a discovery index, not a guarantee that each service remains free. Apps 
 
 ```sh
 python scripts/resources.py search postgres
-python scripts/resources.py search weather --kind api --no-auth --https --cors --limit 10
+python scripts/resources.py search open-meteo --kind api --category weather --no-auth --limit 5
 python scripts/resources.py search --kind service --category databases
 python scripts/resources.py search "learning" --kind directory --json
 python scripts/resources.py stats
 python scripts/resources.py check
 ```
 
-Python 3.10+. No packages or API keys. Search matches all words; API filters use upstream-reported values only. Download CSV to use spreadsheet filters. Do not automatically execute listed endpoints, connect MCP servers, or send private data to them.
+Python 3.10+. No packages or API keys. Search matches all words; API filters use source-reported values with documented auth corrections where available. Download CSV to use spreadsheet filters. Do not automatically execute listed endpoints, connect MCP servers, or send private data to them.
 
 ## Start without a subscription
 
 - **Static personal portfolio or docs:** [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages). Read its commercial-use restrictions before deploying.
 - **Prototype with a database:** [Supabase free plan](https://supabase.com/pricing); check project limits, idle behavior and backups. A local SQLite file is another option.
 - **Learn and prototype AI:** search the model and notebook resources. Local inference avoids API bills but needs compatible hardware and separately licensed weights.
-- **Build an API demo:** look up weather, books, geography or open data with the no-auth/HTTPS/CORS filters. Test a harmless request only after reviewing the provider terms.
+- **Build an API demo:** [Open-Meteo](https://open-meteo.com/en/pricing) documents a keyless noncommercial hosted forecast option with usage limits. Commercial hosted use requires a subscription. See the provider terms and attribution requirements before using it; other API metadata is source-reported unless individually documented.
 
 ## Service leads
 
@@ -223,7 +223,7 @@ A free option is upstream-listed unless marked provider-confirmed. Check pricing
 
 ## Public API snapshot
 
-[Download / browse all records](public-apis.csv). The upstream-listed descriptions, auth, HTTPS, and CORS values are copied or normalized under MIT; see [notices](THIRD_PARTY_NOTICES.md). Auth=No does not guarantee keyless access today, and HTTPS/CORS fields do not prove endpoint quality, security or pricing. Verify independently before calling.
+[Download / browse all records](public-apis.csv). The upstream-listed descriptions, auth, HTTPS, and CORS values are copied or normalized under MIT; individually checked auth entries have [provider documentation and dates](api-auth-checks.json). See [notices](THIRD_PARTY_NOTICES.md). Auth=No does not guarantee keyless access today, and HTTPS/CORS fields do not prove endpoint quality, security or pricing. Verify independently before calling.
 
 | Domain | Listings | Reported no auth | Reported HTTPS | Reported CORS |
 | --- | ---: | ---: | ---: | ---: |
@@ -277,7 +277,7 @@ A free option is upstream-listed unless marked provider-confirmed. Check pricing
 | URL Shorteners | 20 | 9 | 20 | 10 |
 | Vehicle | 25 | 16 | 25 | 14 |
 | Video | 64 | 30 | 63 | 29 |
-| Weather | 49 | 20 | 48 | 23 |
+| Weather | 49 | 19 | 48 | 23 |
 
 ## Other reference catalogs
 

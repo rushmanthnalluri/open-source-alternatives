@@ -2692,7 +2692,7 @@ Weather,Open-Meteo Ensemble,https://open-meteo.com/en/docs/ensemble-api,Weather 
 Weather,openSenseMap,https://api.opensensemap.org/,Data from Personal Weather Stations called senseBoxes,No,Yes,Yes
 Weather,OpenUV,https://www.openuv.io,Real-time UV Index Forecast,apiKey,Yes,Unknown
 Weather,OpenWeatherMap,https://openweathermap.org/api,Weather,apiKey,Yes,Unknown
-Weather,Pirate Weather,https://pirateweather.readthedocs.io/en/latest/,Free weather API with forecast data similar to Dark Sky,No,Yes,Yes
+Weather,Pirate Weather,https://pirateweather.readthedocs.io/en/latest/,Weather forecast API with data similar to Dark Sky,apiKey,Yes,Yes
 Weather,QWeather,https://dev.qweather.com/en/,Location-based weather data,apiKey,Yes,Yes
 Weather,Rainbow Weather,https://developer.rainbow.ai/,Global real-time nowcasting API powered by radar + satellite fusion,apiKey,Yes,Unknown
 Weather,RainViewer,https://www.rainviewer.com/api.html,Radar data collected from different websites across the Internet,No,Yes,Unknown

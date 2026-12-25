@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Open Source Alternatives | Search the catalog</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap nav"><span class="brand">OPEN SOURCE ALTERNATIVES</span><a href="https://github.com/rushmanthnalluri/open-source-alternatives">GitHub ↗</a></div></header>
+<main class="wrap">
+<section class="hero"><p class="eyebrow">FREE &amp; OPEN SOFTWARE DISCOVERY</p><h1>Find tools without another subscription.</h1><p class="intro">Browse open-source app alternatives, developer free-tier leads and public API metadata. Find the right starting point, then check the provider’s terms.</p><div class="summary" id="summary">Loading catalog…</div></section>
+<section class="search" aria-label="Search resources">
+<label for="q">Find a resource</label><input id="q" type="search" placeholder="Try Photoshop, Postgres or weather" autocomplete="off">
+<div class="filters"><div><label for="kind">Resource type</label><select id="kind"><option value="">All types</option><option value="app">Open-source apps</option><option value="service">Free-tier services</option><option value="api">Public APIs</option><option value="directory">Directories</option></select></div><div><label for="category">Category</label><select id="category"><option value="">All categories</option></select></div></div>
+<div class="checks" id="checks"><label><input id="noauth" type="checkbox"> No API key reported</label><label><input id="https" type="checkbox"> HTTPS reported</label><label><input id="cors" type="checkbox"> CORS reported</label></div>
+<div class="actions"><button id="example" type="button">Try a no-key weather API</button><button id="clear" type="button" class="secondary">Reset</button></div>
+<p class="note">API filters reflect source-reported metadata except individual documented auth checks. This index does not call or test APIs; some hosted services charge for commercial use or overages.</p>
+</section>
+<div class="results-head"><h2>Resources</h2><p role="status" id="status" aria-live="polite">Loading…</p></div>
+<div id="results" class="cards"></div>
+<button type="button" id="more" hidden>Show more</button>
+<noscript>JavaScript is required to search. <a href="https://github.com/rushmanthnalluri/open-source-alternatives/tree/main/resources">Browse the source catalog.</a></noscript>
+</main><footer class="wrap"><p>MIT-licensed catalog · <a href="THIRD_PARTY_NOTICES.txt">Source credits &amp; limitations</a> · <a href="https://github.com/rushmanthnalluri/open-source-alternatives/issues">Report a correction</a></p><p>Search runs in your browser; no sign-in, API credentials or analytics.</p></footer>
+</body></html>

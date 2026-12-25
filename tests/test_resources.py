@@ -33,6 +33,23 @@ class ResourceTests(unittest.TestCase):
     def test_credential_url_rejected(self):
         with self.assertRaises(ValueError): resources.validate_rows([{**self.raw,'url':'https://name:secret@example.org'}],'api')
 
+    def test_provider_checked_pirate_weather_requires_key(self):
+        rows = resources.load_all()
+        self.assertEqual(resources.select(rows, 'pirate weather', kind='api', no_auth=True), [])
+        matches = resources.select(rows, 'pirate weather', kind='api')
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]['auth'], 'apiKey')
+        self.assertEqual(matches[0]['upstream_auth'], 'No')
+        self.assertEqual(matches[0]['evidence'], 'https://docs.pirateweather.net/en/latest/API/#api-key')
+
+    def test_open_meteo_noncommercial_caveat(self):
+        rows = resources.load_all()
+        matches = resources.select(rows, 'open-meteo', kind='api', category='Weather', no_auth=True)
+        forecast = next(r for r in matches if r['name'] == 'Open-Meteo')
+        self.assertIn('noncommercial', forecast['caution'])
+        self.assertIn('subscription', forecast['caution'])
+        self.assertEqual(forecast['evidence'], 'https://open-meteo.com/en/pricing')
+
     def test_data_integrity(self):
         rows=resources.load_all()
         for kind in ('app','service','api','directory'):

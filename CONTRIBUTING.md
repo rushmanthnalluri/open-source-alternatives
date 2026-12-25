@@ -24,7 +24,7 @@ resource hub, edit the appropriate CSV under `resources/` and regenerate
 For provider-confirmed free plans link the provider's own current pricing page;
 otherwise mark the resource upstream-listed. Do not claim an API is free,
 working, or keyless based solely on the snapshot. Respect upstream licenses and
-keep the attribution and pinned commit in `resources/THIRD_PARTY_NOTICES.md`.
+record individual auth corrections with provider evidence, original value and check date in resources/api-auth-checks.json, and keep the attribution and pinned commit in `resources/THIRD_PARTY_NOTICES.md`.
 Do not automatically probe all APIs, submit sensitive data, or run any tools
 linked in the directory. A working API response is not a license or permission
 to use its data.
