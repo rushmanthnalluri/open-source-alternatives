@@ -6,7 +6,7 @@
 
 A community-maintained starting point for replacing expensive software and subscriptions with open-source tools. This directory maps **jobs you need to do**, not promises of identical features. It does not contain cracked apps, license keys, pirated content, or subscription bypasses.
 
-[Browse apps](#browse-by-domain) · [Developer resource hub](resources/README.md) · [JSON](catalog.json) · [CSV](catalog.csv) · [Contribute](CONTRIBUTING.md)
+[Search live catalog](https://rushmanthnalluri.github.io/open-source-alternatives/) · [Browse apps](#browse-by-domain) · [Developer resource hub](resources/README.md) · [JSON](catalog.json) · [CSV](catalog.csv) · [Contribute](CONTRIBUTING.md)
 
 ## Developer resource hub
 
